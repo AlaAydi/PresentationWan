@@ -45,7 +45,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   WAN EXPERIENCE 3D
                 </div>
                 <div className="text-[11px] font-medium text-[#5B7093] mt-0.5">
-                  Cours Universitaire • Réseaux Étendus
+                  Présenté par Ala Aydi • Cours Réseaux Étendus
                 </div>
               </div>
             </button>

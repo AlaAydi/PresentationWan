@@ -59,7 +59,9 @@ export const Footer: React.FC<FooterProps> = ({
         </div>
 
         <div className="mt-10 pt-6 border-t border-[#0B1D3F]/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#5B7093]">
-          <span>Module Réseaux &amp; Télécommunications • Enseignement Supérieur</span>
+          <span>
+            Présenté par <strong className="text-[#0B1D3F]">Ala Aydi</strong> • Module Réseaux &amp; Télécommunications
+          </span>
           <span>Les mesures affichées dans le simulateur sont des valeurs pédagogiques illustratives.</span>
         </div>
       </div>

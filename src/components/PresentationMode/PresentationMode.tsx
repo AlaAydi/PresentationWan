@@ -203,7 +203,11 @@ export const PresentationMode: React.FC<PresentationModeProps> = ({
       <div className="h-14 px-5 sm:px-8 border-b border-[#0B1D3F]/10 bg-white flex items-center justify-between gap-4">
         <div className="flex items-center gap-3 min-w-0">
           <span className="font-mono text-xs font-bold px-2.5 py-1 rounded bg-[#0066FF]/10 text-[#0066FF]">
-            {slide.chapterNumber === '00' ? 'INTRO' : `CH. ${slide.chapterNumber}`}
+            {slide.chapterNumber === '00'
+              ? 'INTRO'
+              : slide.chapterNumber === 'LAB'
+              ? 'LAB'
+              : `CH. ${slide.chapterNumber}`}
           </span>
           <span className="font-display font-semibold text-sm text-[#0B1D3F] truncate">
             {slide.chapterTitle}
@@ -262,9 +266,11 @@ export const PresentationMode: React.FC<PresentationModeProps> = ({
             {/* Cover Slide Layout */}
             {slide.layout === 'cover' ? (
               <div className="py-8 sm:py-12 space-y-6">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F1F6FC] border border-[#0066FF]/20 text-xs font-semibold text-[#0066FF]">
+                <div className="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F1F6FC] border border-[#0066FF]/20 text-xs font-semibold text-[#0066FF]">
                   <Layers className="w-3.5 h-3.5" />
-                  Wide Area Network • Exposé Universitaire
+                  <span>Wide Area Network • Exposé Universitaire</span>
+                  <span className="text-[#0B1D3F]/25">|</span>
+                  <span className="text-[#0B1D3F]">Ala Aydi</span>
                 </div>
                 <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-[#0B1D3F] leading-tight">
                   {slide.slideTitle}
@@ -400,7 +406,7 @@ export const PresentationMode: React.FC<PresentationModeProps> = ({
 
             {/* Slide Footer */}
             <div className="mt-8 pt-4 border-t border-[#0B1D3F]/8 flex items-center justify-between text-xs text-[#5B7093]">
-              <span>{slide.footerNote}</span>
+              <span>{slide.footerNote} • Présenté par Ala Aydi</span>
               <span className="font-mono font-semibold text-[#0B1D3F]">
                 Slide {index + 1} / {total}
               </span>

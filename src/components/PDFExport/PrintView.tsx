@@ -1,10 +1,15 @@
 import React from 'react';
 import { CHAPTERS_META } from '../../data/chapters';
-import { LAN_MAN_WAN_TABLE, WAN_TECHNOLOGIES } from '../../data/networkData';
+import {
+  LAN_MAN_WAN_TABLE,
+  WAN_DEVICES,
+  WAN_PROTOCOLS,
+  WAN_TECHNOLOGIES
+} from '../../data/networkData';
 
 /**
  * Hidden on screen, rendered only when printing via browser (window.print())
- * so professors/students also have a clean print-friendly HTML layout.
+ * so professors/students also have a clean print-friendly HTML layout aligned with the site.
  */
 export const PrintView: React.FC = () => {
   return (
@@ -16,17 +21,23 @@ export const PrintView: React.FC = () => {
         </p>
         <h1 className="text-4xl font-bold mt-3">WAN — Connecter le Monde</h1>
         <p className="text-lg text-[#334E7B] mt-2">
-          Cours complet sur les réseaux étendus : architecture CPE/POP, comparaison LAN/MAN/WAN, technologies, protocoles, sécurité IPsec et étude de cas Tunis ↔ Paris ↔ Dubaï ↔ Cloud.
+          Cours complet sur les réseaux étendus : architecture CPE/POP, comparaison LAN/MAN/WAN, technologies, protocoles, équipements, sécurité IPsec, étude de cas Tunis ↔ Paris ↔ Dubaï ↔ Cloud et simulateur interactif.
+        </p>
+        <p className="mt-6 text-sm font-semibold text-[#0B1D3F]">
+          Présenté par : <span className="text-[#0066FF]">Ala Aydi</span>
         </p>
       </div>
 
-      {/* Chapters */}
+      {/* Chapters 1 to 10 */}
       {CHAPTERS_META.map((ch) => (
         <section key={ch.id} className="print-page-break space-y-4">
-          <div className="border-b border-[#0B1D3F]/20 pb-2">
-            <span className="text-xs font-bold text-[#0066FF]">CHAPITRE {ch.number}</span>
-            <h2 className="text-2xl font-bold">{ch.title}</h2>
-            <p className="text-sm text-[#334E7B]">{ch.subtitle}</p>
+          <div className="border-b border-[#0B1D3F]/20 pb-2 flex items-end justify-between">
+            <div>
+              <span className="text-xs font-bold text-[#0066FF]">CHAPITRE {ch.number}</span>
+              <h2 className="text-2xl font-bold">{ch.title}</h2>
+              <p className="text-sm text-[#334E7B]">{ch.subtitle}</p>
+            </div>
+            <span className="text-xs text-[#5B7093]">Ala Aydi • WAN Experience 3D</span>
           </div>
 
           <p className="text-sm leading-relaxed">{ch.summary}</p>
@@ -84,6 +95,26 @@ export const PrintView: React.FC = () => {
               {WAN_TECHNOLOGIES.map((tech) => (
                 <div key={tech.id} className="p-2 border border-[#0B1D3F]/15 rounded">
                   <strong>{tech.name}</strong> ({tech.throughput}) : {tech.definition}
+                </div>
+              ))}
+            </div>
+          )}
+
+          {ch.id === 'chapitre-5' && (
+            <div className="grid grid-cols-2 gap-2 text-xs mt-2">
+              {WAN_PROTOCOLS.map((proto) => (
+                <div key={proto.id} className="p-2 border border-[#0B1D3F]/15 rounded">
+                  <strong>{proto.name}</strong> ({proto.category}) : {proto.role}
+                </div>
+              ))}
+            </div>
+          )}
+
+          {ch.id === 'chapitre-6' && (
+            <div className="grid grid-cols-2 gap-2 text-xs mt-2">
+              {WAN_DEVICES.map((dev) => (
+                <div key={dev.id} className="p-2 border border-[#0B1D3F]/15 rounded">
+                  <strong>{dev.name}</strong> ({dev.osiLayer}) : {dev.wanFunction}
                 </div>
               ))}
             </div>

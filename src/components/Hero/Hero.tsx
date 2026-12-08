@@ -85,10 +85,14 @@ export const Hero: React.FC<HeroProps> = ({
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
           {/* Editorial Hero Copy */}
           <div ref={copyWrapRef} className="lg:col-span-6 space-y-6">
-            <div className="hero-stagger inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border border-[#0066FF]/20 shadow-2xs">
+            <div className="hero-stagger inline-flex flex-wrap items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border border-[#0066FF]/20 shadow-2xs">
               <span className="w-2 h-2 rounded-full bg-[#0066FF] animate-pulse" />
               <span className="text-xs font-semibold uppercase tracking-wider text-[#0066FF]">
                 Wide Area Network • Cours Interactif 3D
+              </span>
+              <span className="text-[#0B1D3F]/20">|</span>
+              <span className="text-xs font-semibold text-[#0B1D3F]">
+                Présenté par Ala Aydi
               </span>
             </div>
 
